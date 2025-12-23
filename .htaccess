@@ -1,0 +1,10 @@
+RewriteEngine On
+RewriteBase /
+
+# 1. Allow access to existing files/folders (like images, css, js)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 2. Redirect everything else (like /api/products) to index.php
+RewriteRule ^ index.php [QSA,L]

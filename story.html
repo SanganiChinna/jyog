@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | JYOGLAM</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <link rel="preload" href="style.css?v=1.4" as="style">
+    <link rel="stylesheet" href="style.css?v=1.4">
+
+    <style>
+        /* --- CRITICAL CSS --- */
+        :root { --primary: #1a1a1a; --accent: #D4AF37; --bg: #fdfcf8; --white: #ffffff; --text-light: #555; --nav-height: 80px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--primary); padding-top: var(--nav-height); line-height: 1.9; padding-bottom: 80px; opacity: 1; transition: opacity 0.3s ease; }
+        
+        /* Navigation */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 0 5%; background: var(--white); height: var(--nav-height); position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-family: 'Playfair Display'; font-size: 1.5rem; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; cursor: pointer; }
+        .back-link { font-size: 0.9rem; text-decoration: underline; cursor: pointer; }
+
+        /* Story Hero */
+        .story-hero { height: 60vh; background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1571781535014-53994fc0b304?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80'); background-size: cover; background-position: center; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); }
+        .story-hero h1 { font-family: 'Playfair Display'; font-size: 3.5rem; margin-bottom: 20px; line-height: 1.1; }
+        .story-hero p { font-size: 1.2rem; letter-spacing: 1px; max-width: 600px; }
+
+        /* Content Container */
+        .content-container { max-width: 900px; margin: 80px auto; padding: 0 20px; text-align: center; }
+        .content-section { margin-bottom: 70px; }
+        h2 { font-family: 'Playfair Display'; font-size: 2.2rem; margin-bottom: 25px; color: var(--primary); }
+        p { color: var(--text-light); margin-bottom: 20px; font-size: 1.05rem; }
+        
+        /* Highlight Quote */
+        .highlight-text { font-size: 1.6rem; font-family: 'Playfair Display'; color: var(--accent); font-style: italic; margin: 60px 0; position: relative; padding: 0 40px; }
+        
+        /* Values Grid */
+        .values-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 60px; background: white; padding: 40px; border: 1px solid #eee; }
+        .value-card h3 { font-family: 'Playfair Display'; margin-bottom: 10px; color: var(--accent); }
+        .value-icon { font-size: 2rem; margin-bottom: 10px; display: block; }
+
+        /* Signature */
+        .signature-block { margin-top: 60px; }
+        .signature-img { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; margin-bottom: 20px; border: 3px solid var(--accent); padding: 5px; }
+        .sign-name { font-family: 'Playfair Display'; font-size: 1.8rem; font-style: italic; }
+        .sign-title { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 2px; color: #888; margin-top: 5px; }
+
+        /* Footer Social Icons (BIGGER) */
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; flex-wrap: wrap; }
+        .social-links a { color: var(--white); font-size: 2.2rem; transition: all 0.3s ease; opacity: 0.9; }
+        .social-links a:hover { color: var(--accent); transform: translateY(-5px); opacity: 1; }
+
+        /* Floating WhatsApp */
+        .float-whatsapp { position: fixed; width: 60px; height: 60px; bottom: 80px; right: 20px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 1000; display: flex; align-items: center; justify-content: center; transition: 0.3s; text-decoration: none; }
+        .float-whatsapp:hover { background-color: #128C7E; transform: scale(1.1); }
+
+        /* Mobile Bottom Nav */
+        .mobile-bottom-nav { display: none; }
+        @media (max-width: 768px) {
+            .story-hero h1 { font-size: 2.2rem; }
+            .content-container { margin: 40px auto; }
+            .highlight-text { font-size: 1.3rem; padding: 0; }
+            .mobile-bottom-nav { display: flex; justify-content: space-around; align-items: center; position: fixed; bottom: 0; left: 0; width: 100%; height: 65px; background-color: #1a1a1a; border-top: 1px solid #333; z-index: 2000; padding-bottom: 5px; }
+            .nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; text-decoration: none; color: #888; font-size: 0.7rem; width: 100%; height: 100%; }
+            .nav-item.active, .nav-item:hover { color: #fff; }
+            .nav-icon { font-size: 1.4rem; margin-bottom: 4px; }
+            .mobile-cart-badge { position: relative; }
+            .mobile-count { position: absolute; top: -5px; right: -8px; background-color: var(--accent); color: white; font-size: 0.6rem; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+            .float-whatsapp { bottom: 90px; right: 15px; width: 50px; height: 50px; font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="window.location.href='index.html'">JYOGLAM</div>
+        <div class="back-link" onclick="window.location.href='index.html'">← Back to Home</div>
+    </nav>
+
+    <section class="story-hero" id="story-hero-bg">
+        <h1 id="story-title">The Journey of JYOGLAM</h1>
+        <p id="story-subtitle">A brand born from passion, knowledge, and a dream.</p>
+    </section>
+
+    <div class="content-container">
+        
+        <div class="content-section">
+            <h2>From the Founder</h2>
+            <p>My name is <strong>Jyothi</strong>, and I am the founder of JYOGLAM. I completed my Post-Graduation along with a Diploma in Cosmetics, which opened the doors to understand the science behind skincare and beauty.</p>
+            <p>During my studies, I learned that true beauty comes from nature, not harsh chemicals. I wanted to create something simple, effective, and affordable for everyone. That's how JYOGLAM was born — a brand that blends science with natural ingredients to bring out your inner glow.</p>
+        </div>
+        
+        <p class="highlight-text">"Beauty is about confidence, not perfection. JYOGLAM is here to help you shine every day."</p>
+        
+        <div class="content-section">
+            <h2>Our Values</h2>
+            <p>At JYOGLAM, we believe in transparency and quality. Every product is crafted with love and tested for safety. We use only the finest natural ingredients to ensure your skin gets the care it deserves.</p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-card">
+                <span class="value-icon">✨</span>
+                <h3>Pure</h3>
+                <p>Made with skin-loving ingredients.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">🛡️</span>
+                <h3>Safe</h3>
+                <p>Free from harsh chemicals.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">🌿</span>
+                <h3>Effective</h3>
+                <p>Visible results you can trust.</p>
+            </div>
+            <div class="value-card">
+                <span class="value-icon">💎</span>
+                <h3>Affordable</h3>
+                <p>Beauty that everyone can enjoy.</p>
+            </div>
+        </div>
+
+        <div class="signature-block">
+            <img src="https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80" alt="Jyothi" class="signature-img" id="founder-img">
+            <div class="sign-name" id="founder-name">A. Jyothi</div>
+            <div class="sign-title" id="founder-title">Founder & Owner</div>
+        </div>
+
+        <p style="margin-top: 40px; font-size: 0.9rem;">With love, dedication, and your support, JYOGLAM continues its journey toward becoming a brand that inspires confidence and celebrates every person’s natural glow.</p>
+
+    </div>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">JYOGLAM</div>
+        
+        <div class="social-links">
+            <a href="https://wa.me/917981800345" target="_blank" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/jyoglam_?igsh=MWZtOG1ycmoycTMwbw%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1EKQkiWo9q/?mibextid=wwXIfr" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://x.com/jyoglam?s=21" target="_blank" aria-label="Twitter">
+                <i class="fab fa-x-twitter"></i> 
+            </a>
+            <a href="https://www.threads.net/@jyoglam_?igshid=NTc4MTIwNjQ2YQ==" target="_blank" aria-label="Threads">
+                <i class="fab fa-threads"></i>
+            </a>
+        </div>
+
+        <p>&copy; 2025 JYOGLAM. All rights reserved.</p>
+    </footer>
+
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="store.html" class="nav-item">
+            <span class="nav-icon">🛍️</span>
+            <span>Store</span>
+        </a>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <span class="nav-icon mobile-cart-badge">🛒<span class="mobile-count" id="mobile-cart-count">0</span></span>
+            <span>Cart</span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/917981800345" class="float-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // --- API INTEGRATION (PHP) ---
+        async function loadStoryContent() {
+            try {
+                // Using Hostinger PHP Backend
+                const res = await fetch('api.php?route=hero');
+                const data = await res.json();
+
+                // 1. Update Story Hero (ID 3 in DB)
+                const storyHero = data.find(item => item.id == 3);
+                if (storyHero) {
+                    document.getElementById('story-title').innerText = storyHero.title;
+                    document.getElementById('story-subtitle').innerText = storyHero.subtitle;
+                    document.getElementById('story-hero-bg').style.backgroundImage = `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('${storyHero.image_url}')`;
+                }
+
+                // 2. Update Founder (ID 4 in DB)
+                const founder = data.find(item => item.id == 4);
+                if (founder) {
+                    document.getElementById('founder-name').innerText = founder.title; 
+                    document.getElementById('founder-title').innerText = founder.subtitle; 
+                    document.getElementById('founder-img').src = founder.image_url;
+                }
+
+            } catch (err) {
+                console.log("Using default story content.");
+            }
+        }
+        
+        // Update Mobile Cart Count on Load
+        let cart = JSON.parse(localStorage.getItem('jyoglam_cart')) || [];
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        const mobileCount = document.getElementById('mobile-cart-count');
+        if(mobileCount) mobileCount.innerText = total;
+
+        loadStoryContent();
+    </script>
+
+</body>
+</html>

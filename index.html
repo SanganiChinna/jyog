@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Official store of JYOGLAM. Discover premium, natural skincare products tailored for your daily ritual. Pure, safe, and effective beauty essentials.">
+  <title>JYOGLAM Official | Premium Skincare & Beauty Essentials</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="preload" href="style.css?v=1.4" as="style">
+  <link rel="stylesheet" href="style.css?v=1.4">
+
+  <style>
+    /* --- CRITICAL CSS (Loads Instantly) --- */
+    :root { --primary: #1a1a1a; --accent: #D4AF37; --bg: #fdfcf8; --white: #ffffff; --text-light: #666; --nav-height: 80px; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--primary); line-height: 1.6; padding-top: var(--nav-height); padding-bottom: 80px; opacity: 1; transition: opacity 0.3s ease; }
+    
+    /* Navigation */
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 0 5%; background: var(--white); height: var(--nav-height); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+    .logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; letter-spacing: 2px; font-weight: 700; text-transform: uppercase; z-index: 1002; }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; text-decoration: none; color: inherit; }
+    .nav-icons { display: flex; align-items: center; gap: 20px; z-index: 1002; }
+    .hamburger { display: none; cursor: pointer; z-index: 1002; }
+    .bar { display: block; width: 25px; height: 2px; margin: 5px auto; transition: all 0.3s ease-in-out; background-color: var(--primary); }
+    
+    /* Hero */
+    .hero { height: 80vh; background-color: #333; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: var(--white); padding: 0 20px; background-size: cover; background-position: center; }
+    .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; margin-bottom: 15px; letter-spacing: 2px; font-weight: 700; }
+    
+    /* Footer Social Icons (BIGGER SIZE) */
+    .social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; flex-wrap: wrap; }
+    .social-links a { color: var(--white); font-size: 2.2rem; transition: all 0.3s ease; opacity: 0.9; }
+    .social-links a:hover { color: var(--accent); transform: translateY(-5px); opacity: 1; }
+
+    /* Floating WhatsApp */
+    .float-whatsapp { position: fixed; width: 60px; height: 60px; bottom: 80px; right: 20px; background-color: #25d366; color: #FFF; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 3px #999; z-index: 1000; display: flex; align-items: center; justify-content: center; transition: 0.3s; text-decoration: none; }
+    .float-whatsapp:hover { background-color: #128C7E; transform: scale(1.1); }
+
+    /* Mobile Menu Styles */
+    @media (max-width: 768px) {
+        .hamburger { display: block; cursor: pointer; }
+        
+        .nav-links { 
+            position: fixed; 
+            left: -100%; 
+            top: 80px; /* Matches nav-height */
+            width: 100%; 
+            height: calc(100vh - 80px); 
+            background: var(--white);
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 0;
+            transition: 0.3s ease-in-out;
+            padding-top: 40px;
+        }
+        
+        .nav-links.active { 
+            left: 0; 
+        }
+        
+        .nav-links li {
+            width: 100%;
+            text-align: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hero h1 { font-size: 2.5rem; }
+        .float-whatsapp { bottom: 90px; right: 15px; width: 50px; height: 50px; font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+    <nav>
+        <div class="logo">JYOGLAM</div>
+        <div class="hamburger" onclick="toggleMenu()">
+            <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="store.html">Store</a></li>
+            <li><a href="#singles-section" onclick="mobileNavClick('single')">Singles</a></li>
+            <li><a href="#combos-section" onclick="mobileNavClick('combo')">Sets</a></li>
+            <li><a href="story.html">Our Story</a></li>
+        </ul>
+        <div class="nav-icons">
+            <div class="cart-icon" onclick="window.location.href='cart.html'">Cart <span class="cart-count">0</span></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>JYOGLAM</h1>
+        <p>Essentials for your daily ritual.</p>
+        <button class="btn" onclick="document.getElementById('singles-section').scrollIntoView({behavior: 'smooth'})">Shop Collection</button>
+    </section>
+
+    <div id="singles-section">
+        <div class="section-header">
+            <h2>The Essentials</h2>
+            <p>Curated single products for your unique needs.</p>
+        </div>
+        <div class="products-grid" id="grid-singles">
+            <p style="text-align:center;width:100%;">Loading products...</p>
+        </div>
+    </div>
+
+    <section class="combo-hero" id="combos-section">
+        <h2>Exclusive Sets</h2>
+        <p style="color: #eee; font-size: 1.1rem; margin-bottom: 20px;">Complete routines, perfectly paired.</p>
+        <button class="btn" style="background: transparent; color: white; border: 1px solid white;" onclick="document.getElementById('slider-combos').scrollIntoView({behavior: 'smooth'})">View Sets</button>
+    </section>
+    
+    <div id="slider-combos" class="products-slider"></div>
+
+    <div class="video-wrapper" id="video-section" style="display:none;">
+        <h2 class="video-header" id="video-main-title">Behind the Brand</h2>
+        <p class="video-desc-main" id="video-main-desc">Watch our process</p>
+        <div class="video-slider" id="video-slider"></div>
+    </div>
+
+    <section id="about" class="about-section">
+        <div class="about-image">
+            <img src="https://images.unsplash.com/photo-1616683693504-3ea7e9ad6fec?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" alt="About">
+        </div>
+        <div class="about-text">
+            <h2>The Philosophy</h2>
+            <p>JYOGLAM was born from a simple idea...</p>
+            <div class="signature">Jyothi & The Team</div>
+            <button class="btn" style="background-color: var(--primary); color: white; padding: 12px 30px; font-size: 0.8rem;" onclick="window.location.href='story.html'">Learn More</button>
+        </div>
+    </section>
+
+    <div id="toast">Item Added!</div>
+
+    <footer>
+        <div class="logo" style="margin-bottom: 20px;">JYOGLAM</div>
+        
+        <div class="social-links">
+            <a href="https://wa.me/917981800345" target="_blank" aria-label="WhatsApp">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/jyoglam_?igsh=MWZtOG1ycmoycTMwbw%3D%3D&utm_source=qr" target="_blank" aria-label="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1EKQkiWo9q/?mibextid=wwXIfr" target="_blank" aria-label="Facebook">
+                <i class="fab fa-facebook"></i>
+            </a>
+            <a href="https://x.com/jyoglam?s=21" target="_blank" aria-label="Twitter">
+                <i class="fab fa-x-twitter"></i> 
+            </a>
+            <a href="https://www.threads.net/@jyoglam_?igshid=NTc4MTIwNjQ2YQ==" target="_blank" aria-label="Threads">
+                <i class="fab fa-threads"></i>
+            </a>
+        </div>
+
+        <p>&copy; 2025 JYOGLAM. All rights reserved.</p>
+        <div style="margin-top: 30px; font-size: 0.8rem; opacity: 0.5;">
+            <a href="admin.html" style="text-decoration: underline;">Admin Panel</a>
+        </div>
+    </footer>
+
+    <div class="mobile-bottom-nav">
+        <a href="index.html" class="nav-item active"><span class="nav-icon">🏠</span><span>Home</span></a>
+        <a href="store.html" class="nav-item"><span class="nav-icon">🛍️</span><span>Store</span></a>
+        <div class="nav-item" onclick="window.location.href='cart.html'">
+            <span class="nav-icon mobile-cart-badge">🛒<span class="mobile-count" id="mobile-cart-count">0</span></span>
+            <span>Cart</span>
+        </div>
+    </div>
+
+    <a href="https://wa.me/917981800345" class="float-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const API_PRODUCTS = 'api.php?route=products';
+        const API_HERO = 'api.php?route=hero';
+        const API_VIDEOS = 'api.php?route=videos';
+
+        const gridSingles = document.getElementById('grid-singles');
+        const sliderCombos = document.getElementById('slider-combos');
+        let cartCount = 0;
+        let allProducts = [];
+
+        function toggleMenu() { document.querySelector('.nav-links').classList.toggle('active'); }
+        function mobileNavClick(target) { toggleMenu(); window.location.href = '#'+target; }
+        function showToast(message) { const t = document.getElementById("toast"); t.innerText = message; t.className = "show"; setTimeout(() => { t.className = t.className.replace("show", ""); }, 3000); }
+
+        async function loadProducts() {
+            try {
+                const response = await fetch(API_PRODUCTS);
+                allProducts = await response.json();
+                renderAllProducts();
+            } catch (error) { gridSingles.innerHTML = '<p style="text-align:center; width:100%;">Connecting...</p>'; }
+        }
+
+        async function loadHeroContent() {
+            try {
+                const res = await fetch(API_HERO);
+                const data = await res.json();
+                const mainHero = data.find(item => item.id == 1);
+                if (mainHero) {
+                    const heroSection = document.querySelector('.hero');
+                    heroSection.querySelector('h1').innerText = mainHero.title;
+                    heroSection.querySelector('p').innerText = mainHero.subtitle;
+                    heroSection.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.4)), url('${mainHero.image_url}')`;
+                }
+                const comboHero = data.find(item => item.id == 2);
+                if (comboHero) {
+                    const comboSection = document.querySelector('.combo-hero');
+                    comboSection.querySelector('h2').innerText = comboHero.title;
+                    comboSection.querySelector('p').innerText = comboHero.subtitle;
+                    comboSection.style.backgroundImage = `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)), url('${comboHero.image_url}')`;
+                }
+                
+                const vidHeader = data.find(item => item.id == 5);
+                if (vidHeader) {
+                    document.getElementById('video-main-title').innerText = vidHeader.title;
+                    document.getElementById('video-main-desc').innerText = vidHeader.subtitle;
+                }
+            } catch (err) {}
+        }
+
+        async function loadVideos() {
+            try {
+                const res = await fetch(API_VIDEOS);
+                const videos = await res.json();
+                
+                if(videos.length > 0) {
+                    document.getElementById('video-section').style.display = 'block';
+                    const slider = document.getElementById('video-slider');
+                    slider.innerHTML = '';
+                    
+                    videos.forEach(v => {
+                        let vidId = null;
+                        const regExp = /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
+                        const match = v.video_url.match(regExp);
+                        if (match && match[2].length === 11) vidId = match[2];
+
+                        if(vidId) {
+                            slider.innerHTML += `<div class="video-card"><iframe class="video-frame" src="https://www.youtube.com/embed/${vidId}" allowfullscreen></iframe><div class="video-info"><div class="video-title">${v.title}</div><div class="video-desc">${v.description}</div></div></div>`;
+                        }
+                    });
+                }
+            } catch(e) {}
+        }
+
+        function renderAllProducts() {
+            gridSingles.innerHTML = ''; sliderCombos.innerHTML = '';
+            allProducts.forEach(product => {
+                const pName = product.name || product.NAME; const pImage = product.image_url || product.IMAGE_URL;
+                const pPrice = parseFloat(product.price); const pOldPrice = parseFloat(product.old_price);
+                const pId = product.id;
+                let pType = product.type.toLowerCase();
+                let discountHtml = '', leftBadgeHtml = '';
+                if (pOldPrice > pPrice) { const discount = Math.round(((pOldPrice - pPrice) / pOldPrice) * 100); if (discount > 0) discountHtml = `<div class="badge discount">-${discount}% OFF</div>`; }
+                if (pType === 'combo') leftBadgeHtml = `<div class="badge left combo">Best Value</div>`; else if (pOldPrice > pPrice) leftBadgeHtml = `<div class="badge left">Sale</div>`;
+                let priceHtml = pOldPrice > pPrice ? `<span class="old-price">₹${pOldPrice.toLocaleString('en-IN')}</span> ₹${pPrice.toLocaleString('en-IN')}` : `₹${pPrice.toLocaleString('en-IN')}`;
+                const card = document.createElement('div'); card.className = pType === 'combo' ? 'product-card slider-card' : 'product-card';
+                card.innerHTML = `${leftBadgeHtml} ${discountHtml} <img src="${pImage}" class="product-img" onclick="window.location.href='product.html?id=${pId}'"><div class="product-info"><h3 class="product-title" onclick="window.location.href='product.html?id=${pId}'">${pName}</h3><div class="product-price">${priceHtml}</div><div class="action-buttons"><button class="btn-action btn-cart" onclick="addToCart('${pId}', '${pName}', ${pPrice}, '${pImage}')">Add</button><button class="btn-action btn-buy" onclick="window.location.href='order.html?id=${pId}'">Buy Now</button></div></div>`;
+                if (pType === 'combo') sliderCombos.appendChild(card); else gridSingles.appendChild(card);
+            });
+        }
+
+        function addToCart(id, name, price, image) {
+            let cart = JSON.parse(localStorage.getItem('jyoglam_cart')) || [];
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity++; else cart.push({ id, name, price, image, quantity: 1 });
+            localStorage.setItem('jyoglam_cart', JSON.stringify(cart)); updateCartCount(); showToast('Added!');
+        }
+        function updateCartCount() { let cart = JSON.parse(localStorage.getItem('jyoglam_cart')) || []; const total = cart.reduce((sum, i) => sum + i.quantity, 0); document.querySelector('.cart-count').innerText = total; document.getElementById('mobile-cart-count').innerText = total; }
+
+        updateCartCount(); loadProducts(); loadHeroContent(); loadVideos();
+    </script>
+</body>
+</html>
